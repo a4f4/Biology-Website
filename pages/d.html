@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>4. Quy trình sản xuất vaccine mRNA (5 bước)</title>
+    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="../dist/css/style.css">
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+
+        .boxed-container {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            color: #0f172a !important;
+            font-weight: 700;
+        }
+
+        .section-paragraph {
+            color: #334155 !important;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #0ea5e9;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7;
+        }
+
+        /* Thanh 5 bước có mũi tên bấm chọn */
+        .process-flow {
+            max-width: 900px;
+            margin: 32px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flow-pill {
+            padding: 10px 16px;
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flow-pill:hover {
+            background-color: #e0f2fe;
+            border-color: #0ea5e9;
+            color: #0369a1;
+            transform: translateY(-1px);
+        }
+
+        .flow-pill.active {
+            background-color: #0ea5e9;
+            border-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+        }
+
+        .flow-arrow {
+            color: #64748b;
+            font-weight: 700;
+            font-size: 16px;
+            user-select: none;
+        }
+
+        /* Khung hiển thị nội dung bước được chọn */
+        .step-display {
+            max-width: 820px;
+            margin: 28px auto 0;
+            text-align: left;
+        }
+
+        .step-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 1px solid #bae6fd;
+            border-top: 4px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 26px 28px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+        }
+
+        .step-panel.active {
+            display: block;
+            animation: fadeSlideUp 0.3s ease;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .step-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background-color: #0ea5e9;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .step-panel-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .step-panel-body {
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .step-panel-body ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .step-panel-body li {
+            margin-bottom: 12px;
+        }
+
+        .step-panel-body li:last-child {
+            margin-bottom: 0;
+        }
+
+        .site-footer {
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="is-boxed has-animations">
+    <div class="body-wrap boxed-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="site-header-inner">
+                    <div class="brand header-brand">
+                        <h1 class="m-0">
+                            <a href="../index.html" class="btn-back">← Quay lại</a>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="features-extended section">
+                <div class="container">
+                    <div class="features-extended-inner section-inner has-top-divider">
+                        <div class="features-extended-header text-center">
+                            <div class="container-sm">
+                                <h2 class="section-title mt-0">4. Quy trình sản xuất vaccine mRNA (5 bước)</h2>
+                                <p class="section-paragraph">
+                                    Quy trình sản xuất vaccine mRNA gồm 5 bước chính, từ việc tạo khuôn ADN mang gen kháng nguyên đến đóng lọ và bảo quản vaccine.
+                                </p>
+                            </div>
+
+                            <!-- 5 ô chuyển đổi có mũi tên -->
+                            <div class="process-flow">
+                                <button type="button" class="flow-pill" data-step="1">1. Tạo khuôn ADN</button>
+                                <span class="flow-arrow">→</span>
+                                <button type="button" class="flow-pill" data-step="2">2. Tổng hợp mRNA</button>
+                                <span class="flow-arrow">→</span>
+                                <button type="button" class="flow-pill" data-step="3">3. Tinh sạch mRNA</button>
+                                <span class="flow-arrow">→</span>
+                                <button type="button" class="flow-pill" data-step="4">4. Bọc vỏ lipid</button>
+                                <span class="flow-arrow">→</span>
+                                <button type="button" class="flow-pill" data-step="5">5. Đóng lọ &amp; bảo quản</button>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung hiển thị dưới -->
+                        <div class="step-display">
+                            <!-- Bước 1 -->
+                            <div class="step-panel" id="step-1">
+                                <div class="step-panel-header">
+                                    <span class="step-badge">Bước 1</span>
+                                    <h3 class="step-panel-title">Tạo khuôn ADN mang gen kháng nguyên</h3>
+                                </div>
+                                <div class="step-panel-body">
+                                    <ul>
+                                        <li>Chọn đoạn gen mã hóa kháng nguyên đặc hiệu của mầm bệnh (thường là protein bề mặt).</li>
+                                        <li>Gắn gen này vào thể truyền (<strong>plasmid</strong>) tạo ADN tái tổ hợp, đưa vào tế bào nhận (như vi khuẩn <em>E. coli</em>) để nhân bản nhiều bản sao, sau đó tách chiết và làm khuôn mẫu.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Bước 2 -->
+                            <div class="step-panel" id="step-2">
+                                <div class="step-panel-header">
+                                    <span class="step-badge">Bước 2</span>
+                                    <h3 class="step-panel-title">Tổng hợp mRNA nhờ phiên mã trong ống nghiệm</h3>
+                                </div>
+                                <div class="step-panel-body">
+                                    <ul>
+                                        <li>Dùng khuôn ADN cùng enzyme <strong>ARN polymerase</strong> và các nucleotide tự do (A, U, G, C) để tổng hợp chuỗi mRNA mang thông tin di truyền của kháng nguyên.</li>
+                                        <li>Thêm đầu bảo vệ và đuôi để mRNA bền hơn, khó bị phân hủy khi vào tế bào.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Bước 3 -->
+                            <div class="step-panel" id="step-3">
+                                <div class="step-panel-header">
+                                    <span class="step-badge">Bước 3</span>
+                                    <h3 class="step-panel-title">Tinh sạch mRNA</h3>
+                                </div>
+                                <div class="step-panel-body">
+                                    <ul>
+                                        <li>Loại bỏ khuôn ADN còn sót lại, enzyme, nucleotide dư và các sản phẩm phụ không mong muốn để thu được mRNA tinh khiết.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Bước 4 -->
+                            <div class="step-panel" id="step-4">
+                                <div class="step-panel-header">
+                                    <span class="step-badge">Bước 4</span>
+                                    <h3 class="step-panel-title">Bọc mRNA trong lớp vỏ lipid</h3>
+                                </div>
+                                <div class="step-panel-body">
+                                    <ul>
+                                        <li>Vì mRNA dễ bị enzyme phân hủy và khó đi qua màng tế bào (cấu tạo chủ yếu từ lớp phospholipid kép), mRNA được bọc trong các hạt lipid nhỏ để bảo vệ và đưa vào bên trong tế bào người.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Bước 5 -->
+                            <div class="step-panel" id="step-5">
+                                <div class="step-panel-header">
+                                    <span class="step-badge">Bước 5</span>
+                                    <h3 class="step-panel-title">Đóng lọ, kiểm định và bảo quản</h3>
+                                </div>
+                                <div class="step-panel-body">
+                                    <ul>
+                                        <li>Vô trùng, chia liều vào lọ, kiểm tra chất lượng và bảo quản ở nhiệt độ phù hợp để giữ độ ổn định của mRNA.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="site-footer-inner">
+                    <div class="footer-copyright">&copy; 2026 Nghiên cứu Vaccine mRNA</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../dist/js/main.min.js"></script>
+    <script>
+        const stepButtons = document.querySelectorAll('.flow-pill');
+        const stepPanels = document.querySelectorAll('.step-panel');
+
+        stepButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const targetStep = btn.getAttribute('data-step');
+
+                
+                stepButtons.forEach((b) => b.classList.remove('active'));
+                stepPanels.forEach((p) => p.classList.remove('active'));
+
+                
+                btn.classList.add('active');
+                document.getElementById(`step-${targetStep}`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

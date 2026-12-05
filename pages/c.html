@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3. Điểm khác nhau giữa vaccine truyền thống và vaccine mRNA</title>
+    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="../dist/css/style.css">
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+
+        .boxed-container {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            color: #0f172a !important;
+            font-weight: 700;
+        }
+
+        .section-paragraph {
+            color: #334155 !important;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #0ea5e9;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7;
+        }
+
+        /* Thanh đóng mở (Accordion) */
+        .accordion-list {
+            max-width: 860px;
+            margin: 40px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .accordion-item {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .accordion-item[open] {
+            border-color: #0ea5e9;
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+        }
+
+        .accordion-item[open] .accordion-content {
+            animation: fadeSlideDown 0.3s ease;
+        }
+
+        @keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-header {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 22px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-header:hover {
+            background-color: #e0f2fe;
+        }
+
+        .accordion-item[open] .accordion-header {
+            background-color: #0ea5e9;
+            color: #ffffff;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-item[open] .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 22px 24px;
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.75;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .accordion-content p {
+            margin: 0 0 12px;
+            color: #334155 !important;
+        }
+
+        .accordion-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Thẻ so sánh 2 cột */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .compare-card {
+            padding: 16px 18px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        .compare-card.mrna {
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .badge-classic {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .badge-mrna {
+            background-color: #0ea5e9;
+            color: #ffffff;
+        }
+
+        /* Khung nổi bật (Callout) */
+        .callout {
+            padding: 14px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #0ea5e9;
+            background-color: #f0f9ff;
+            color: #0f172a;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .callout-warning {
+            border-left-color: #f59e0b;
+            background-color: #fffbeb;
+            color: #78350f;
+        }
+
+        .callout-conclusion {
+            border-left-color: #10b981;
+            background-color: #ecfdf5;
+            color: #064e3b;
+        }
+
+        /* Bảng so sánh tổng hợp */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            text-align: left;
+            background-color: #ffffff;
+        }
+
+        .compare-table thead th {
+            background-color: #0ea5e9;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 14px 16px;
+            border-bottom: 2px solid #0284c7;
+        }
+
+        .compare-table tbody td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: top;
+        }
+
+        .compare-table tbody td:first-child {
+            font-weight: 700;
+            color: #0f172a;
+            width: 22%;
+            background-color: #f8fafc;
+        }
+
+        .compare-table tbody tr:nth-child(even) td:not(:first-child) {
+            background-color: #f8fafc;
+        }
+
+        .compare-table tbody tr:hover td {
+            background-color: #f0f9ff;
+        }
+
+        .compare-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Danh sách ưu điểm */
+        .feature-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+        }
+
+        .feature-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .site-footer {
+            color: #475569;
+        }
+
+        @media (max-width: 640px) {
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="is-boxed has-animations">
+    <div class="body-wrap boxed-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="site-header-inner">
+                    <div class="brand header-brand">
+                        <h1 class="m-0">
+                            <a href="../index.html" class="btn-back">← Quay lại</a>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="features-extended section">
+                <div class="container">
+                    <div class="features-extended-inner section-inner has-top-divider">
+                        <div class="features-extended-header text-center">
+                            <div class="container-sm">
+                                <h2 class="section-title mt-0">3. Điểm khác nhau giữa vaccine truyền thống và vaccine mRNA</h2>
+                                <p class="section-paragraph">
+                                    Đối chiếu chi tiết về bản chất sinh học, quy trình sản xuất, tốc độ phát triển và điều kiện bảo quản giữa hai thế hệ vaccine.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-list">
+                            <!-- Mục a -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>a) Khác nhau về thành phần và cơ chế hoạt động</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <div class="compare-grid">
+                                        <div class="compare-card">
+                                            <span class="badge badge-classic">Vaccine truyền thống</span>
+                                            <p>
+                                                Đưa trực tiếp kháng nguyên vào cơ thể, chẳng hạn như vi sinh vật đã bất hoạt, vi sinh vật giảm độc lực hoặc một phần protein của chúng. Hệ miễn dịch nhận diện kháng nguyên và tạo ra kháng thể để chống lại tác nhân gây bệnh.
+                                            </p>
+                                        </div>
+                                        <div class="compare-card mrna">
+                                            <span class="badge badge-mrna">Vaccine mRNA</span>
+                                            <p>
+                                                Không đưa trực tiếp virus hoàn chỉnh hay protein kháng nguyên được sản xuất sẵn vào cơ thể. Thay vào đó, vaccine đưa phân tử mRNA mang thông tin di truyền vào tế bào. Ribosome đọc thông tin này để tổng hợp protein kháng nguyên, từ đó kích thích hệ miễn dịch tạo kháng thể và tế bào miễn dịch ghi nhớ.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="callout">
+                                        <strong>Ví dụ:</strong> Vaccine COVID-19 của Pfizer-BioNTech và Moderna sử dụng mRNA mã hóa protein gai (Spike) của virus SARS-CoV-2.
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Mục b -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>b) Khác nhau về công nghệ sản xuất</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <div class="compare-grid" style="margin-bottom: 0;">
+                                        <div class="compare-card">
+                                            <span class="badge badge-classic">Vaccine truyền thống</span>
+                                            <p>
+                                                Tùy loại vaccine, nhà sản xuất có thể phải nuôi cấy vi sinh vật, làm bất hoạt hoặc giảm độc lực, thu nhận kháng nguyên rồi tinh chế và phối chế thành vaccine.
+                                            </p>
+                                        </div>
+                                        <div class="compare-card mrna">
+                                            <span class="badge badge-mrna">Vaccine mRNA</span>
+                                            <p>
+                                                Sử dụng công nghệ tổng hợp mRNA trong phòng thí nghiệm dựa trên trình tự di truyền đã thiết kế, sau đó tinh chế và đóng gói mRNA trong các hạt nano lipid để bảo vệ và hỗ trợ đưa vào tế bào.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Mục c -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>c) Bảng so sánh tổng hợp</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <div class="table-wrap">
+                                        <table class="compare-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Tiêu chí</th>
+                                                    <th>Vaccine truyền thống</th>
+                                                    <th>Vaccine mRNA</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Thành phần</td>
+                                                    <td>Vi sinh vật đã xử lý hoặc kháng nguyên</td>
+                                                    <td>Phân tử mRNA</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cơ chế</td>
+                                                    <td>Đưa kháng nguyên trực tiếp vào cơ thể</td>
+                                                    <td>Tế bào tự tổng hợp kháng nguyên theo hướng dẫn mRNA</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Sản xuất</td>
+                                                    <td>Có thể cần nuôi cấy vi sinh vật hoặc sản xuất kháng nguyên</td>
+                                                    <td>Tổng hợp mRNA bằng công nghệ sinh học</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Thời gian phát triển</td>
+                                                    <td>Thường mất nhiều thời gian, tùy công nghệ</td>
+                                                    <td>Có thể thiết kế và điều chỉnh trình tự nhanh</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Bảo quản</td>
+                                                    <td>Tùy loại vaccine</td>
+                                                    <td>Thường yêu cầu kiểm soát nhiệt độ nghiêm ngặt</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Mục d -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>d) Ưu điểm nổi bật của công nghệ mRNA</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <ul class="feature-list">
+                                        <li>
+                                            <strong>Phát triển nhanh:</strong> Có thể thiết kế trình tự mRNA dựa trên thông tin di truyền của tác nhân gây bệnh mà không cần nuôi cấy và xử lý toàn bộ vi sinh vật.
+                                        </li>
+                                        <li>
+                                            <strong>Dễ điều chỉnh:</strong> Khi xuất hiện biến thể mới, trình tự mRNA có thể được thay đổi để hướng đến kháng nguyên phù hợp.
+                                        </li>
+                                        <li>
+                                            <strong>Không chứa virus sống:</strong> Không có nguy cơ gây nhiễm bệnh do virus sống từ chính vaccine mRNA.
+                                        </li>
+                                    </ul>
+                                    <div class="callout callout-warning">
+                                        <strong>Hạn chế cần lưu ý:</strong> mRNA khá dễ bị phân hủy nên cần công nghệ bảo vệ bằng hạt nano lipid và điều kiện bảo quản phù hợp.
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Mục e -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>e) Kết luận</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <p>
+                                        Vaccine truyền thống và vaccine mRNA đều có chung mục tiêu là kích thích hệ miễn dịch tạo khả năng bảo vệ cơ thể. Tuy nhiên, điểm khác biệt lớn nhất là vaccine truyền thống thường đưa kháng nguyên trực tiếp vào cơ thể, trong khi vaccine mRNA đưa thông tin di truyền để tế bào tự tổng hợp kháng nguyên.
+                                    </p>
+                                    <div class="callout callout-conclusion">
+                                        → Công nghệ mRNA mở ra hướng phát triển mới cho ngành vaccine nhờ khả năng thiết kế nhanh, linh hoạt và điều chỉnh theo tác nhân gây bệnh.
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="site-footer-inner">
+                    <div class="footer-copyright">&copy; 2026 Nghiên cứu Vaccine mRNA</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../dist/js/main.min.js"></script>
+    <script>
+        document.querySelectorAll('.accordion-item').forEach((details) => {
+            const summary = details.querySelector('.accordion-header');
+            const content = details.querySelector('.accordion-content');
+            let animation = null;
+
+            summary.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation) animation.cancel();
+
+                if (!details.open) {
+                    const startHeight = details.offsetHeight;
+                    details.open = true;
+                    const endHeight = details.offsetHeight;
+
+                    animation = details.animate(
+                        { height: [`${startHeight}px`, `${endHeight}px`] },
+                        { duration: 300, easing: 'ease-out' }
+                    );
+                    animation.onfinish = () => { animation = null; };
+                } else {
+                    const startHeight = details.offsetHeight;
+                    const endHeight = details.offsetHeight - content.offsetHeight;
+
+                    animation = details.animate(
+                        { height: [`${startHeight}px`, `${endHeight}px`] },
+                        { duration: 250, easing: 'ease-in' }
+                    );
+                    animation.onfinish = () => {
+                        details.open = false;
+                        animation = null;
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+</html>

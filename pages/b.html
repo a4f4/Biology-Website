@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2. Hoạt động của vaccine mRNA</title>
+    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="../dist/css/style.css">
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+
+        .boxed-container {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            color: #0f172a !important;
+            font-weight: 700;
+        }
+
+        .section-paragraph {
+            color: #334155 !important;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #0ea5e9;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7;
+        }
+
+        /* Thanh đóng mở (Accordion) */
+        .accordion-list {
+            max-width: 820px;
+            margin: 40px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .accordion-item {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .accordion-item[open] {
+            border-color: #0ea5e9;
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+        }
+
+        .accordion-header {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 22px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-header:hover {
+            background-color: #e0f2fe;
+        }
+
+        .accordion-item[open] .accordion-header {
+            background-color: #0ea5e9;
+            color: #ffffff;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-item[open] .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 20px 24px;
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.75;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .accordion-content p {
+            margin: 0 0 12px;
+            color: #334155 !important;
+        }
+
+        .accordion-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .accordion-content ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 10px;
+        }
+
+        .accordion-content li:last-child {
+            margin-bottom: 0;
+        }
+
+        .sub-list {
+            margin-top: 8px !important;
+            padding-left: 20px;
+            list-style-type: circle;
+        }
+
+        .site-footer {
+            color: #475569;
+        }
+        .accordion-item[open] .accordion-content {
+    animation: fadeSlideDown 0.3s ease;
+        }
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body class="is-boxed has-animations">
+    <div class="body-wrap boxed-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="site-header-inner">
+                    <div class="brand header-brand">
+                        <h1 class="m-0">
+                            <a href="../index.html" class="btn-back">← Quay lại</a>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="features-extended section">
+                <div class="container">
+                    <div class="features-extended-inner section-inner has-top-divider">
+                        <div class="features-extended-header text-center">
+                            <div class="container-sm">
+                                <h2 class="section-title mt-0">2. Hoạt động của vaccine</h2>
+                                <p class="section-paragraph">
+                                    Vaccine mRNA tận dụng chính bộ máy dịch mã của tế bào người để tự tổng hợp kháng nguyên ngay tại chỗ, kích hoạt đồng thời miễn dịch bẩm sinh và thích ứng.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-list">
+                            <!-- Mục a -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>a) Cấu trúc và vận chuyển (LNP)</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <ul>
+                                        <li>
+                                            <strong>Chuỗi mRNA tổng hợp:</strong> Gồm mũ 5', 5'/3' UTR, khung đọc mở (ORF) mã hóa kháng nguyên (như protein gai Spike) và đuôi Poly(A) để tối ưu ổn định và dịch mã. Việc dùng nucleoside biến đổi (như N1-methylpseudouridine) giúp giảm phản ứng viêm quá mức do nhận diện RNA lạ.
+                                        </li>
+                                        <li>
+                                            <strong>Hạt nano lipid (LNP):</strong> Bảo vệ mRNA khỏi enzyme RNase và điện tích âm của màng tế bào, gồm lipid ion hóa (ôm mRNA ở pH axit, trung tính ở pH máu), phospholipid trợ giúp, cholesterol và lipid gắn PEG (chống kết tụ, kéo dài thời gian lưu thông).
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+
+                            <!-- Mục b -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>b) Xâm nhập và thoát khỏi endosome</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <p>
+                                        Sau tiêm bắp, LNP đi vào tế bào cơ và tế bào trình diện kháng nguyên (APC) qua nhập bào. Khi endosome axit hóa (pH giảm xuống ~5,0–6,0), lipid ion hóa tích điện dương tương tác với màng endosome âm điện, phá vỡ màng và giải phóng mRNA vào bào tương để ribosome dịch mã.
+                                    </p>
+                                </div>
+                            </details>
+
+                            <!-- Mục c -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>c) Kích hoạt miễn dịch đồng bộ</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <ul>
+                                        <li>
+                                            <strong>Miễn dịch bẩm sinh:</strong> LNP và một phần RNA kích hoạt thụ thể PRR (như TLR3, TLR7/8, RIG-I, MDA5), tiết cytokine/chemokine gây viêm nhẹ tại chỗ và thu hút tế bào miễn dịch.
+                                        </li>
+                                        <li>
+                                            <strong>Miễn dịch thích ứng (tại hạch bạch huyết):</strong>
+                                            <ul class="sub-list">
+                                                <li>
+                                                    <strong>MHC lớp I:</strong> Kháng nguyên nội sinh bị proteasome cắt thành peptide, trình diện lên MHC lớp I để hoạt hóa tế bào T độc (CD8<sup>+</sup>) tiêu diệt tế bào nhiễm bệnh.
+                                                </li>
+                                                <li>
+                                                    <strong>MHC lớp II:</strong> Kháng nguyên ngoại bào/giải phóng được APC xử lý và trình diện lên MHC lớp II để hoạt hóa tế bào T hỗ trợ (CD4<sup>+</sup>), đặc biệt là Tfh và Th1.
+                                                </li>
+                                                <li>
+                                                    <strong>Tế bào B:</strong> Nhận diện kháng nguyên qua BCR, nhận hỗ trợ từ Tfh trong tâm mầm, biệt hóa thành tương bào tiết kháng thể trung hòa (chủ yếu IgG) và tế bào B nhớ.
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+
+                            <!-- Mục d -->
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    <span>d) Đặc điểm nổi bật</span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <ul>
+                                        <li>
+                                            <strong>Không vào nhân/bộ gen:</strong> Thiếu tín hiệu định vị nhân và enzyme phiên mã ngược ở tế bào người nên không tích hợp vào DNA.
+                                        </li>
+                                        <li>
+                                            <strong>Tự giới hạn:</strong> Dịch mã trực tiếp ở bào tương và tự phân hủy tự nhiên sau khi hoàn tất nhiệm vụ.
+                                        </li>
+                                        <li>
+                                            <strong>Trình diện nội sinh:</strong> Tạo đáp ứng T CD8<sup>+</sup> mạnh hơn vaccine protein tiểu đơn vị nhờ đi qua con đường MHC lớp I.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="site-footer-inner">
+                    <div class="footer-copyright">&copy; 2026 Nghiên cứu Vaccine mRNA</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../dist/js/main.min.js"></script>
+    <script>
+    document.querySelectorAll('.accordion-item').forEach((details) => {
+        const summary = details.querySelector('.accordion-header');
+        const content = details.querySelector('.accordion-content');
+        let animation = null;
+
+        summary.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (animation) animation.cancel();
+
+            if (!details.open) {
+                const startHeight = details.offsetHeight;
+                details.open = true;
+                const endHeight = details.offsetHeight;
+
+                animation = details.animate(
+                    { height: [`${startHeight}px`, `${endHeight}px`] },
+                    { duration: 300, easing: 'ease-out' }
+                );
+                animation.onfinish = () => { animation = null; };
+            } else {
+                const startHeight = details.offsetHeight;
+                const endHeight = details.offsetHeight - content.offsetHeight;
+
+                animation = details.animate(
+                    { height: [`${startHeight}px`, `${endHeight}px`] },
+                    { duration: 250, easing: 'ease-in' }
+                );
+                animation.onfinish = () => {
+                    details.open = false;
+                    animation = null;
+                };
+            }
+        });
+    });
+</script>
+</body>
+</html>

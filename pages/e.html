@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>5. Ưu điểm và rủi ro - cách bảo quản</title>
+    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="../dist/css/style.css">
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+
+        .boxed-container {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            color: #0f172a !important;
+            font-weight: 700;
+        }
+
+        .section-paragraph {
+            color: #334155 !important;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #0ea5e9;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #0284c7;
+        }
+
+        /* Thanh đóng mở (Accordion) */
+        .accordion-list {
+            max-width: 860px;
+            margin: 36px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+        }
+
+        .accordion-item {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .accordion-item.pros[open] {
+            border-color: #10b981;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+        }
+
+        .accordion-item.risks[open] {
+            border-color: #f59e0b;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.14);
+        }
+
+        .accordion-item[open] .accordion-content {
+            animation: fadeSlideDown 0.3s ease;
+        }
+
+        @keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-header {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 22px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-item.pros .accordion-header:hover {
+            background-color: #d1fae5;
+        }
+
+        .accordion-item.risks .accordion-header:hover {
+            background-color: #fef3c7;
+        }
+
+        .accordion-item.pros[open] .accordion-header {
+            background-color: #10b981;
+            color: #ffffff;
+        }
+
+        .accordion-item.risks[open] .accordion-header {
+            background-color: #f59e0b;
+            color: #ffffff;
+        }
+
+        .header-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pros .tag-badge {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .risks .tag-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .accordion-item[open] .tag-badge {
+            background-color: #ffffff;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-item[open] .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 22px 24px;
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.75;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Thẻ từng ý bên trong */
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .info-card {
+            padding: 15px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e1;
+            background-color: #f8fafc;
+        }
+
+        .info-card.pro-card {
+            border-left-color: #10b981;
+            background-color: #ecfdf5;
+        }
+
+        .info-card.risk-mild {
+            border-left-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .info-card.risk-severe {
+            border-left-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .info-card.risk-limit {
+            border-left-color: #64748b;
+            background-color: #f8fafc;
+        }
+
+        .info-card h4 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: #334155 !important;
+            font-size: 15.5px;
+            line-height: 1.7;
+        }
+
+        .site-footer {
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="is-boxed has-animations">
+    <div class="body-wrap boxed-container">
+        <header class="site-header">
+            <div class="container">
+                <div class="site-header-inner">
+                    <div class="brand header-brand">
+                        <h1 class="m-0">
+                            <a href="../index.html" class="btn-back">← Quay lại</a>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="features-extended section">
+                <div class="container">
+                    <div class="features-extended-inner section-inner has-top-divider">
+                        <div class="features-extended-header text-center">
+                            <div class="container-sm">
+                                <h2 class="section-title mt-0">5. Ưu điểm và rủi ro - cách bảo quản</h2>
+                                <p class="section-paragraph">
+                                    Đánh giá toàn diện những lợi thế vượt trội của công nghệ vaccine mRNA bên cạnh các phản ứng phụ và giới hạn cần lưu ý.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-list">
+                            <!-- Mục 1: Ưu điểm -->
+                            <details class="accordion-item pros">
+                                <summary class="accordion-header">
+                                    <span class="header-title-wrap">
+                                        <span class="tag-badge">Ưu điểm</span>
+                                        <span>Lợi thế nổi bật của vaccine mRNA</span>
+                                    </span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <div class="info-cards">
+                                        <div class="info-card pro-card">
+                                            <h4>Phát triển và cập nhật thần tốc</h4>
+                                            <p>
+                                                Quy trình sản xuất chỉ cần trình tự mã di truyền của mầm bệnh thay vì phải nuôi cấy virus sống hoặc tế bào phức tạp, giúp điều chỉnh nhanh khi xuất hiện biến chủng mới.
+                                            </p>
+                                        </div>
+                                        <div class="info-card pro-card">
+                                            <h4>An toàn về mặt di truyền</h4>
+                                            <p>
+                                                mRNA không chứa mầm bệnh sống nên không thể gây bệnh, đồng thời không xâm nhập vào nhân tế bào nên không làm thay đổi hay tích hợp vào DNA của người tiêm. Phân tử này cũng tự phân hủy nhanh sau khi hoàn thành nhiệm vụ.
+                                            </p>
+                                        </div>
+                                        <div class="info-card pro-card">
+                                            <h4>Kích hoạt miễn dịch toàn diện</h4>
+                                            <p>
+                                                Cơ chế tổng hợp protein ngay bên trong tế bào giúp kích thích đồng thời cả miễn dịch dịch thể (tạo kháng thể) lẫn miễn dịch tế bào (tế bào T).
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Mục 2: Rủi ro và tác dụng phụ -->
+                            <details class="accordion-item risks">
+                                <summary class="accordion-header">
+                                    <span class="header-title-wrap">
+                                        <span class="tag-badge">Rủi ro</span>
+                                        <span>Rủi ro, tác dụng phụ và hạn chế hiện tại</span>
+                                    </span>
+                                    <span class="accordion-icon">+</span>
+                                </summary>
+                                <div class="accordion-content">
+                                    <div class="info-cards">
+                                        <div class="info-card risk-mild">
+                                            <h4>Phản ứng thông thường (nhẹ và tạm thời)</h4>
+                                            <p>
+                                                Đa số người tiêm gặp tình trạng đau, sưng đỏ tại chỗ tiêm, mệt mỏi, đau đầu, đau cơ, ớn lạnh hoặc sốt nhẹ. Các triệu chứng này thường tự hết sau 1–2 ngày và phản ánh hệ miễn dịch đang hoạt động.
+                                            </p>
+                                        </div>
+                                        <div class="info-card risk-severe">
+                                            <h4>Rủi ro hiếm gặp nhưng nghiêm trọng</h4>
+                                            <p>
+                                                Có thể xảy ra phản ứng dị ứng nặng (sốc phản vệ) ngay sau tiêm, hoặc viêm cơ tim và viêm màng ngoài tim (thường ghi nhận ở nam giới trẻ tuổi sau mũi tiêm thứ hai, phần lớn hồi phục tốt nếu được theo dõi y tế kịp thời).
+                                            </p>
+                                        </div>
+                                        <div class="info-card risk-limit">
+                                            <h4>Hạn chế về công nghệ hiện tại</h4>
+                                            <p>
+                                                Chi phí sản xuất thường cao hơn vaccine truyền thống, thời gian duy trì miễn dịch với một số mầm bệnh có thể giảm dần theo thời gian đòi hỏi tiêm nhắc lại.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="site-footer-inner">
+                    <div class="footer-copyright">&copy; 2026 Nghiên cứu Vaccine mRNA</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../dist/js/main.min.js"></script>
+    <script>
+        document.querySelectorAll('.accordion-item').forEach((details) => {
+            const summary = details.querySelector('.accordion-header');
+            const content = details.querySelector('.accordion-content');
+            let animation = null;
+
+            summary.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (animation) animation.cancel();
+
+                if (!details.open) {
+                    const startHeight = details.offsetHeight;
+                    details.open = true;
+                    const endHeight = details.offsetHeight;
+
+                    animation = details.animate(
+                        { height: [`${startHeight}px`, `${endHeight}px`] },
+                        { duration: 300, easing: 'ease-out' }
+                    );
+                    animation.onfinish = () => { animation = null; };
+                } else {
+                    const startHeight = details.offsetHeight;
+                    const endHeight = details.offsetHeight - content.offsetHeight;
+
+                    animation = details.animate(
+                        { height: [`${startHeight}px`, `${endHeight}px`] },
+                        { duration: 250, easing: 'ease-in' }
+                    );
+                    animation.onfinish = () => {
+                        details.open = false;
+                        animation = null;
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+</html>
