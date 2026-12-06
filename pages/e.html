@@ -7,6 +7,7 @@
     <title>5. Ưu điểm và rủi ro - cách bảo quản</title>
     <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600,700" rel="stylesheet">
     <link rel="stylesheet" href="../dist/css/style.css">
+    <link rel="stylesheet" href="../dist/css/custom.css">
     <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
     <style>
         body {
@@ -24,7 +25,7 @@
         }
 
         .section-paragraph {
-            color: #334155 !important;
+            color: #020b7d !important;
             font-size: 17px;
             line-height: 1.7;
         }
@@ -338,41 +339,6 @@
     </div>
 
     <script src="../dist/js/main.min.js"></script>
-    <script>
-        document.querySelectorAll('.accordion-item').forEach((details) => {
-            const summary = details.querySelector('.accordion-header');
-            const content = details.querySelector('.accordion-content');
-            let animation = null;
-
-            summary.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (animation) animation.cancel();
-
-                if (!details.open) {
-                    const startHeight = details.offsetHeight;
-                    details.open = true;
-                    const endHeight = details.offsetHeight;
-
-                    animation = details.animate(
-                        { height: [`${startHeight}px`, `${endHeight}px`] },
-                        { duration: 300, easing: 'ease-out' }
-                    );
-                    animation.onfinish = () => { animation = null; };
-                } else {
-                    const startHeight = details.offsetHeight;
-                    const endHeight = details.offsetHeight - content.offsetHeight;
-
-                    animation = details.animate(
-                        { height: [`${startHeight}px`, `${endHeight}px`] },
-                        { duration: 250, easing: 'ease-in' }
-                    );
-                    animation.onfinish = () => {
-                        details.open = false;
-                        animation = null;
-                    };
-                }
-            });
-        });
-    </script>
+    <script src="../dist/js/custom.js"></script>
 </body>
 </html>

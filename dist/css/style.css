@@ -217,7 +217,7 @@ main { flex: 1 0 auto; }
     .section-paragraph,
     .feature-extended-body p,
     .feature p {
-        color: #334155 !important;
+        color: #020b7d !important;
         font-size: 17px;
         line-height: 1.7;
     }
