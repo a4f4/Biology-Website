@@ -528,3 +528,41 @@ html.font-lg .section-title {
 html.font-lg .hero-title {
     font-size: 48px !important;
 }
+
+.hero {
+    position: relative;
+    max-width: 820px;
+    margin: 12px auto 28px !important;
+    padding: 95px 28px !important;
+    border-radius: 20px;
+    overflow: hidden;
+    background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.62)), url('../../pages/img/intro_img.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+.hero::before,
+.hero::after {
+    background: none !important;
+    display: none !important;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .hero-title,
+.hero p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 960px) {
+    .hero {
+        margin: 12px 16px 24px !important;
+        padding: 70px 20px !important;
+    }
+}
